@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-ikea-blue: #0058A3;
+  --color-ikea-yellow: #FFDB01;
+  --color-ikea-pink: #F40079;
+  --color-ikea-orange: #FC6F2A;
+  --color-ikea-dark: #111111;
+  --color-ikea-dark-card: #222222;
+  --color-ikea-gray: #A1A1A1;
+  --color-ikea-light-gray: #DADADA;
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Custom scrollbar for chat */
+.chat-scroll::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Mobile viewport — faithfully replicate iPhone 16/17 Pro at 402×874 */
+.mobile-viewport {
+  width: 402px;
+  height: 874px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  border-radius: 48px;
+  border: 6px solid #2a2a2a;
+  box-shadow:
+    0 0 0 2px #111,
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* iPhone Dynamic Island */
+.mobile-viewport::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 35px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Inner content clips via parent overflow:hidden + border-radius */
